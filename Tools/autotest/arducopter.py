@@ -23766,6 +23766,7 @@ class AutoTestCopter(vehicle_test_suite.TestSuite):
             self.MissionRTLYawBehaviour,
             self.MAV_CMD_MISSION_START_p1_p2,
             self.ScriptingFlipMode,
+            self.ScriptingCustomModePosTarget,
             self.UTMGlobalPosition,
         ])
         return ret
@@ -26666,6 +26667,24 @@ RTL_ALT_M 111
         # Test done
         self.land_and_disarm()
 
+    def ScriptingCustomModePosTarget(self):
+        '''test set_target_pos_NED and set_target_location in a Lua custom mode'''
+        self.set_parameters({
+            "SCR_ENABLE": 1,
+        })
+        self.install_test_script_context('copter_custom_mode_pos_target.lua')
+        self.reboot_sitl()
+
+        self.takeoff(10, mode="GUIDED")
+        self.change_mode(100)
+        self.wait_distance_to_home(15, 25, timeout=30)
+
+        self.set_parameter("SCR_USER1", 1)
+        self.wait_heading(90, accuracy=20, timeout=30)
+        self.wait_distance_to_home(15, 25, timeout=30)
+
+        self.land_and_disarm()
+
     def ScriptingFlyVelocity(self):
         '''test flying a velocity vector using scripting'''
 
@@ -26687,7 +26706,6 @@ RTL_ALT_M 111
 
         # Test done
         self.land_and_disarm()
-
     def Scripting6DoFMotors(self):
         '''test 6DoF scripting motor matrix'''
         self.context_collect('STATUSTEXT')

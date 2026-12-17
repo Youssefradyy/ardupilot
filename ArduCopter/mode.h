@@ -1257,7 +1257,7 @@ private:
     bool get_target_pos_loc(Location &loc) const;
 
     // controls which controller is run (pos or vel):
-    SubMode guided_mode = SubMode::TakeOff;
+    static SubMode guided_mode;
      // used to send one time notification to ground station:
     bool send_notification;
     static bool takeoff_complete;      // true once takeoff has completed (used to trigger retracting of landing gear)

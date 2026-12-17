@@ -30,6 +30,7 @@ struct Guided_Limit {
     Vector3p start_pos_ned_m;   // start position as an offset from home in m. used for checking horiz_max limit
 } static guided_limit;
 
+ModeGuided::SubMode ModeGuided::guided_mode = ModeGuided::SubMode::TakeOff;
 bool ModeGuided::takeoff_complete;      // true once takeoff has completed (used to trigger retracting of landing gear)
 
 // init - initialise guided controller
